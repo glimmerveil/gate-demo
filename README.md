@@ -18,6 +18,6 @@ Anchor is our free, open source app for local AI models. We picked the one thing
 
 We build gates like this for software teams whose AI writes the code: [glimmerveil.dev/testing](https://glimmerveil.dev/testing/).
 
-Anchor's own readme is in [`README.anchor.md`](README.anchor.md), under its own license (Apache 2.0, see [`LICENSE`](LICENSE)).
+Anchor's own, much bigger test run is switched off in this copy, so you only see the gate. Anchor's own readme is in [`README.anchor.md`](README.anchor.md), under its own license (Apache 2.0, see [`LICENSE`](LICENSE)).
 
 © 2026 Glimmerveil.
