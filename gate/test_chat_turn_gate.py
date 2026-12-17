@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Chat-turn gate for Anchor (testing pilot).
 
-The ONE workflow: one chat turn with her, on whatever brain the user pointed Anchor at.
+The ONE workflow: one chat turn with the assistant, on whatever model the user pointed Anchor at.
 If this breaks, every reply is wrong: wrong prompt shape, its own
 newest reply missing (re-answering every question), no time coordinate (false
 "I've been waiting for you"), a parrot loop that ends in the fallback stub, or an
-unknown brain that never says how to fix its format. Most other failures are
+unknown model that never says how to fix its format. Most other failures are
 visible at once; this one quietly ruins every conversation.
 
 Plain tests only - pass or fail, no model, no AI, no network, no third-party packages.
@@ -43,7 +43,7 @@ def check(label, ok, detail=""):
 
 
 # ---------------------------------------------------------------------------
-# 1. Every brain family keeps her newest reply as ONE assistant turn by default
+# 1. Every kind of model keeps the assistant's newest reply as ONE turn by default
 #    (Qwen2.5/Qwen3/Gemma/Mistral re-answered every ritual question without it;
 #     Llama 3 answers the newest note and stays off; Coder brains stay off).
 # ---------------------------------------------------------------------------
@@ -101,7 +101,7 @@ spine.KEEP_LAST_REPLY = False
 os.environ.pop("VEIL_CHAT_FORMAT", None)
 
 # ---------------------------------------------------------------------------
-# 2. Her time coordinate rides by default, after his words
+# 2. The time is there by default, after the user's words
 # ---------------------------------------------------------------------------
 print("\n[2] the time is there by default")
 check("VEIL_TIME_TAIL unset -> tail is ON", bool(spine.TIME_TAIL_ON))
@@ -118,7 +118,7 @@ check("VEIL_TIME_TAIL=0 still turns it off", "When you are right now" not in spi
 spine.TIME_TAIL_ON = True
 
 # ---------------------------------------------------------------------------
-# 3. A parroted kept reply costs one re-roll, not her reply (no fallback stub)
+# 3. A repeated reply costs one second try, not the answer (no canned answer)
 # ---------------------------------------------------------------------------
 print("\n[3] a reply that repeats the last one is tried again without it")
 KEPT = ("I remember the day we met - it was a thunderstorm, and the library's reading room had been "
