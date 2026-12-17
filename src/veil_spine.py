@@ -103,15 +103,7 @@ FAMILY_KEEPS_LAST = None
 
 
 def _keep_last_reply_on():
-    forced = os.environ.get(KEEP_LAST_REPLY_ENV, "").strip()
-    if forced in ("0", "1"):
-        return forced == "1"
-    if KEEP_LAST_REPLY:
-        return True
-    try:
-        return bool(FAMILY_KEEPS_LAST and FAMILY_KEEPS_LAST())
-    except Exception:
-        return False
+    return KEEP_LAST_REPLY or os.environ.get(KEEP_LAST_REPLY_ENV, "0") == "1"
 
 
 FOLD_TEMPERATURE = 0.3
