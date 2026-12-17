@@ -3916,8 +3916,6 @@ def generate_guarded(conn, peep_id, prompt, num_predict, name, model=None, recen
             _erase_live("".join(shown))
         tag = "chat_rails" if railed else ("chat_loop" if looped else "chat_reroll")
         quarantine_blocked(conn, peep_id, "".join(buf), f"{tag}_{attempt}", "chat")
-        if looped and loop_prompt:
-            prompt, loop_prompt = loop_prompt, None
 
     print(f"{HER_COLOR}{name}{RESET}: {ara_ghost.SOFT_FALLBACK}")
     if voice:
