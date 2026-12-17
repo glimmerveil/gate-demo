@@ -1065,8 +1065,7 @@ def _announce_dials():
         return
     frame = ("person-frame=%.2f%s" % (PERMANENT_3P_MAX_SHARE,
                                       "" if OWNER_NAME else " ⚠NO-OWNER-NAME:pronouns-only"))
-    dials = (("keep-last-reply", _keep_last_reply_on()),
-             ("turn-container", TURN_CONTAINER), ("live-frame", LIVE_FRAME), ("lean-system", LEAN_SYSTEM),("memory-dates", MEMORY_DATES),
+    dials = (("turn-container", TURN_CONTAINER), ("live-frame", LIVE_FRAME), ("lean-system", LEAN_SYSTEM),("memory-dates", MEMORY_DATES),
              ("guide-tail", GUIDE_TAIL), ("place-tail", PLACE_TAIL_ON),
              ("time-tail", TIME_TAIL_ON),
              ("exemplar-own-part", EXEMPLAR_OWN_PART),
