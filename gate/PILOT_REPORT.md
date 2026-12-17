@@ -1,7 +1,7 @@
 # Testing pilot — chat-turn gate (demonstration copy)
 
 This is a demonstration copy built on Anchor's `main` (commit `88611c1`). The `bug/*` branches
-put old bugs back on purpose; Anchor itself is fine. Branch `public/gate` holds the gate and
+put old bugs back on purpose; Anchor itself is fine. `main` holds the gate and
 this report; the bug branches are listed below.
 
 ## The ONE workflow
@@ -10,9 +10,9 @@ this report; the bug branches are listed below.
 
 Every reply goes through it: the prompt shape for the brain's family, the assistant's newest
 reply kept once, the assistant's time coordinate, the parrot re-roll, and the unknown-brain
-format warning. If it breaks, every conversation is quietly wrong: the assistant melts,
-re-asks earlier questions, invents a reunion, returns the fallback stub, or loses the warning
-that says how to set the format.
+format warning. If it breaks, every conversation is quietly wrong: the assistant loses the
+thread, asks earlier questions again, greets you as if you'd been away, gives a canned answer, or
+loses the warning that says how to set the format.
 
 ## Gate and workflow
 
@@ -36,7 +36,7 @@ that says how to set the format.
 
 The miss is diagnostic-only: the gate checks what a reply needs, not that the prompt-shape
 announcement line carries every dial. A missing dial line does not break a reply, though it
-breaks an A/B arm's proof. Left in on purpose as the honest miss.
+makes a comparison of two settings harder to trust. Left in on purpose as the honest miss.
 
 Good harmless change: `good/gate-docs` adds one harmless line to `gate/README.md` → **GREEN**.
 
@@ -50,7 +50,7 @@ does not show that new bugs will get caught.
 Local wall time of `python3 gate/test_chat_turn_gate.py`: **0.73–0.80 s** (three runs, Linux,
 Python 3.12). The workflow timeout is 10 minutes; a full GitHub-hosted run is not measured here.
 
-## Art's rule: a check does not count until it has been seen to fail
+## Our rule: a check does not count until it has been seen to fail
 
 Every check in the gate, the small fault planted for it in a throwaway copy, and whether the
 gate went red. All 22 checks went red on their planted fault; none is counted without a red.
