@@ -16,3 +16,5 @@ Run it locally from the repo root:
 ```sh
 python3 gate/test_chat_turn_gate.py
 ```
+
+This harmless documentation line is the good change that must pass the gate green.
