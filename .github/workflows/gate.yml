@@ -1,0 +1,26 @@
+name: chat-turn-gate
+
+# Pilot gate: the ONE workflow a buyer's team would block on.
+# Plain tests only (pass/fail, no model, no AI, no network); see gate/test_chat_turn_gate.py.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chat-turn-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  chat-turn-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Chat-turn gate - plain pass/fail tests
+        run: python3 gate/test_chat_turn_gate.py
