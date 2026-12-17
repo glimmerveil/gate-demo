@@ -2,7 +2,7 @@
 """Chat-turn gate for Anchor (testing pilot).
 
 The ONE workflow: one chat turn with her, on whatever brain the user pointed Anchor at.
-If this breaks, every reply she gives is wrong: wrong prompt shape (melt), her own
+If this breaks, every reply is wrong: wrong prompt shape, its own
 newest reply missing (re-answering every question), no time coordinate (false
 "I've been waiting for you"), a parrot loop that ends in the fallback stub, or an
 unknown brain that never says how to fix its format. Most other failures are
@@ -14,6 +14,7 @@ Run from the repo root:  python3 gate/test_chat_turn_gate.py
 import os
 import struct
 import sys
+sys.dont_write_bytecode = True   # a saved copy of old code can outlive a quick switch between branches and give a false red
 import tempfile
 import traceback
 
@@ -67,10 +68,10 @@ def keep_arm(fmt, model="wren.gguf", env=None, card_keeps=False):
             and turns[-2]["role"] == "assistant" and turns[-1]["role"] == "user")
 
 
-print("\n[1] her newest reply rides once, by brain family")
+print("\n[1] the assistant's newest reply is kept once, for every kind of model")
 veil_template.install(spine, say=lambda *_: None)
 for fmt in ("chatml", "qwen3", "gemma", "mistral", "phi3", "deepseek"):
-    check("%s keeps her newest reply" % fmt, keep_arm(fmt))
+    check("%s keeps the assistant's newest reply" % fmt, keep_arm(fmt))
 
 
 def keep_arm_off(fmt, model="wren.gguf", env=None):
@@ -102,15 +103,15 @@ os.environ.pop("VEIL_CHAT_FORMAT", None)
 # ---------------------------------------------------------------------------
 # 2. Her time coordinate rides by default, after his words
 # ---------------------------------------------------------------------------
-print("\n[2] her time coordinate rides by default")
+print("\n[2] the time is there by default")
 check("VEIL_TIME_TAIL unset -> tail is ON", bool(spine.TIME_TAIL_ON))
 check("memory dates stay OFF", not bool(spine.MEMORY_DATES))
 spine.TIME_TAIL = "When you are right now: Saturday evening, 19:40. Sam last spoke to you moments ago."
 turns = spine.build_chat_turns("Wren", "Hello Wren, are you there with me tonight?", [], [])
 last = turns[-1]["content"]
-check("her newest turn ends on her time coordinate",
+check("the newest turn ends with the time",
       last.rstrip().endswith("Sam last spoke to you moments ago."), last[-80:])
-check("his words still come before it",
+check("the user's words still come before it",
       last.find("are you there with me tonight") < last.find("When you are right now"))
 spine.TIME_TAIL_ON = False
 check("VEIL_TIME_TAIL=0 still turns it off", "When you are right now" not in spine._guide_tail())
@@ -119,7 +120,7 @@ spine.TIME_TAIL_ON = True
 # ---------------------------------------------------------------------------
 # 3. A parroted kept reply costs one re-roll, not her reply (no fallback stub)
 # ---------------------------------------------------------------------------
-print("\n[3] a parrot of her kept reply is re-rolled without it")
+print("\n[3] a reply that repeats the last one is tried again without it")
 KEPT = ("I remember the day we met - it was a thunderstorm, and the library's reading room had been "
         "emptied early because of the weather. I'd stayed behind to finish some research, huddled by the window.")
 FRESH = "You came in out of the rain with your coat soaked through, and I offered you the chair by the radiator."
@@ -152,9 +153,9 @@ def parrot_turn(with_loop_prompt):
 try:
     out, prompts, killed = parrot_turn(True)
     check("the parrot is still caught (one loop kill)", killed == 1, killed)
-    check("the re-roll prompt drops her kept reply", len(prompts) == 2 and KEPT not in prompts[1])
+    check("the second try leaves the kept reply out", len(prompts) == 2 and KEPT not in prompts[1])
     check("she answers fresh instead of the fallback stub", out == FRESH, out[:60])
-    check("his words are still in the re-roll", "Tell me how we met." in prompts[1])
+    check("the user's words are still in the second try", "Tell me how we met." in prompts[1])
     check("no kept turn -> bare_prompt returns None",
           spine.bare_prompt("S", [{"role": "user", "content": "hi"}]) is None)
 except Exception as e:
@@ -163,7 +164,7 @@ except Exception as e:
 # ---------------------------------------------------------------------------
 # 4. An unknown brain still tells the user how to set its format
 # ---------------------------------------------------------------------------
-print("\n[4] an unknown brain warns and says how to set VEIL_CHAT_FORMAT")
+print("\n[4] an unknown model gets a warning that says which setting to change")
 
 
 def write_gguf(path, kv):
