@@ -14,7 +14,7 @@ Anchor is our free, open source app for local AI models. We picked the one thing
 
 - **No AI decides anything here.** The gate is plain tests that pass or fail: [`gate/test_chat_turn_gate.py`](gate/test_chat_turn_gate.py).
 - **Every check has been seen to fail.** We broke the code on purpose, once for each of the 22 checks. The list is in [`gate/PILOT_REPORT.md`](gate/PILOT_REPORT.md).
-- **What this doesn't show:** whoever wrote the checks knew these five bugs. It shows that a bug you fixed can't come back unnoticed. It doesn't show that every new bug gets caught.
+- **What this doesn't show:** whoever wrote the checks knew these five bugs, and one still got past. So this is about old bugs coming back. It doesn't show how many new ones a gate would catch.
 
 We build gates like this for software teams whose AI writes the code: [glimmerveil.dev/testing](https://glimmerveil.dev/testing/).
 

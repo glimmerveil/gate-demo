@@ -42,8 +42,8 @@ Good harmless change: `good/gate-docs` adds one harmless line to `gate/README.md
 
 ## Honest note
 
-I knew these five bugs when I wrote the checks. This shows a fixed bug cannot come back; it
-does not show that new bugs will get caught.
+I knew these five bugs when I wrote the checks, and one still got past. This shows how many old
+bugs the gate stops when they come back; it does not show how many new ones it would catch.
 
 ## Run time
 
